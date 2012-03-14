@@ -1,6 +1,6 @@
 ## Welcome
 
-Welcome to the Query-Engine Wiki Site.
+Welcome to the Query-Engine Wiki
 
 ## [Showcase and Examples](https://github.com/bevry/query-engine/wiki/Showcase)
 

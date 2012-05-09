@@ -24,7 +24,9 @@ So, now say if we create a new backlogged task, we would simply add it to the gl
 
 This is quite amazing, as with minimal effort we have coded a waterfall of incredibly efficient data hierarchy which always stays in sync automatically. Amazing.
 
-### Criteria Types
+### Selection Criteria
+
+There are the four concepts that make up our selection criteria.
 
 #### Query
 
@@ -43,25 +45,23 @@ Pills allow us to specify search criteria when using strings. They come in the f
 A Search String is type of selection criteria defined by a search box on your webpage. It takes in a string, which is then used by our Filters and Pills. For example, we could have the search string `chocolate type:black`. Indicates that we are searching for the text "chocolate" and applying the criteria of type is black. The text "chocolate" is then sent to our filters as the `cleanedSearchString` argument. Note: "type:black" would only be extracted from the search string, if there is a pill looking for that. If no pill is looking for that, then it will not be extracted.
 
 
-## API
-
-### QueryEngine API
+## QueryEngine API
 
 These are the methods which are exposed to you via `window.QueryEngine` for client-side, and `require('query-engine')` for server-side.
 
-#### QueryCollection
+### QueryCollection
 
-QueryCollection extends `Backbone.Collection` to provide the Query Engine functionality we desire. You can create a new QueryCollection instance via `queryEngineInstance = new QueryEngine.QueryCollection(models,options)`. And extend the QueryCollection by doing `class MyQueryCollection extends QueryEngine.QueryCollection` with CoffeeScript, or `var MyQueryCollection = QueryEngine.QueryCollection.extend({})` with JavaScript.
+QueryCollection is a [Backbone Collection](http://documentcloud.github.com/backbone/#Collection) with extra functionality to provide the goodness of QueryEngine. You can create a new QueryCollection instance via `queryEngineInstance = new QueryEngine.QueryCollection(models,options)`. And extend the QueryCollection by doing `class MyQueryCollection extends QueryEngine.QueryCollection` with CoffeeScript, or `var MyQueryCollection = QueryEngine.QueryCollection.extend({})` with JavaScript.
 
-#### createCollection
+### createCollection
 
 Alternatively, we also provide a method to create our QueryCollections for us. You can use it via `queryEngineInstance = new QueryEngine.createCollection(models,options)`. The arguments for this function are the same as those specified on the [Backbone Collection Constructor](http://documentcloud.github.com/backbone/#Collection-constructor) documentation.
 
-#### createLiveCollection
+### createLiveCollection
 
 createLiveCollection is the same as createCollection, however will turn on the live collection abilities.
 
 
-### QueryCollection API
+## QueryCollection API
 
 To be done.

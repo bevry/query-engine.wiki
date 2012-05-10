@@ -1,4 +1,4 @@
-So you've found a bug in Query-Engine or what to contribute a new feature? Great. Let's talk about the steps to get your patch into the official query engine repository.
+So you've found a bug in QueryEngine or what to contribute a new feature? Great. Let's talk about the steps to get your patch into the official query engine repository.
 
 ## 1. Forking and Cloning the Repository
 
@@ -7,7 +7,7 @@ When you go the [QueryEngine GitHub Page](https://github.com/bevry/query-engine)
 
 ## 2. Configuring your Environment
 
-Once you've cloned out your fork's repository, you'll need to configure your environment for working with Query Engine. Here are the steps:
+Once you've cloned out your fork's repository, you'll need to configure your environment for working with QueryEngine. Here are the steps:
 
 1. [Install Node.js](https://github.com/balupton/node/wiki/Installing-Node.js)
 

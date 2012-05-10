@@ -65,37 +65,23 @@ The QueryCollection accepts two arguments; `models` and `options` which are both
 - parentCollection: a parent collection to subscribe to, must at least be a Backbone Collection
 - live: a boolean value of whether or not to enable live support for our collection
 
-### Filters
-#### queryCollection.getFilter(filterName)
-Returns the filter function for the specified filterName, otherwise returns undefined.
+### Querying
+#### queryCollection.query()
+Re-run the query criteria on all our models. Useful for querying already added models on live collections, or for performing queries on non live collections. Returns chain.
 
-#### queryCollection.getFilters()
-Returns an object containing all the filters, indexed by the filter names, and valued by the filter functions.
+#### queryCollection.findAll(queryObject or queryClassInstance)
+Creates a non live child collection, performs the query on it, and returns it.
 
-#### queryCollection.setFilters(filters)
-Sets the filters for the current collection. Filters are an object indexed by the filter names, and valued by the filter functions. Returns chain.
+#### queryCollection.findOne(queryObject or queryClassInstance)
+Creates a non live child collection, performs the query on it, and returns the first result or null.
 
-#### queryCollection.setFilter(filterName,filterFunction)
-
-
-### Queries
-#### queryCollection.getQuery(queryName)
-#### queryCollection.getQueries()
-#### queryCollection.setQueries(queries)
-#### queryCollection.setQuery(queryName,queryObject or queryClassInstance)
+#### queryCollection.live(enable)
+Turns the current collection into a live collection (if enable is true) or into a non live collection (if enable is false).
 
 
-### Pills
-#### queryCollection.getPill(pillName)
-#### queryCollection.getPills()
-#### queryCollection.setPills(pills)
-#### queryCollection.setPill(pillName,pillObject or pillClassInstance)
-
-
-### Search String
-#### queryCollection.getCleanedSearchString()
-#### queryCollection.getSearchString()
-#### queryCollection.setSearchString(searchString)
+### Sorting
+#### queryCollection.sortArray(comparator)
+Returns an array of the collection, sorted by the comparator. We support [MongoDB Sort Comparators](http://www.mongodb.org/display/DOCS/Advanced+Queries#AdvancedQueries-%7B%7Bsort%28%29%7D%7D) such as `queryCollection.sortArray({date:-1})` to sort by the model's `date` attribute in descending order.
 
 
 ### Collection Hierarchy
@@ -108,22 +94,51 @@ Sets the filters for the current collection. Filters are an object indexed by th
 
 ### Models
 #### queryCollection.add(model)
+Extends the inherited [backbone collection add method](http://documentcloud.github.com/backbone/#Collection-add)  by checking that the model passes our selection criteria first. If it does, then the add is proceeded with, if not, then the add is cancelled. Returns chain.
 #### queryCollection.create(model)
+Extends the inherited [backbone collection create method](http://documentcloud.github.com/backbone/#Collection-create)  by checking that the model passes our criteria first. If it does, then the create is proceeded with, if not, then the create is cancelled. Returns chain.
 #### queryCollection.hasModel(model)
-#### queryCollection.safeRemove(model)
-#### queryCollection.safeAdd(model)
-#### queryCollection.live(enable)
+Checks to see if the model exists within our collection. Returns boolean.
 #### queryCollection.test(model)
+Will test the model against our collections criteria. Returns boolean.
 #### queryCollection.testFilters(model)
+Will test the model against our collections filter criteria. Returns boolean.
 #### queryCollection.testQueries(model)
+Will test the model against our collections query criteria. Returns boolean.
 #### queryCollection.testPills(model)
+Will test the model against our collections pill criteria. Returns boolean.
 
 
-### Sorting
-#### queryCollection.sortArray(comparator)
+
+### Criteria: Filters
+#### queryCollection.getFilter(filterName)
+Returns the filter function for the specified filterName, otherwise returns undefined.
+
+#### queryCollection.getFilters()
+Returns an object containing all the filters, indexed by the filter names, and valued by the filter functions.
+
+#### queryCollection.setFilters(filters)
+Sets the filters for the current collection. Filters are an object indexed by the filter names, and valued by the filter functions. Returns chain.
+
+#### queryCollection.setFilter(filterName,filterFunction)
+Sets the filterFunction by the filterName for the current collection.  Returns chain.
 
 
-### Querying
-#### queryCollection.query()
-#### queryCollection.findAll(query)
-#### queryCollection.findOne(query)
+### Criteria: Queries
+#### queryCollection.getQuery(queryName)
+#### queryCollection.getQueries()
+#### queryCollection.setQueries(queries)
+#### queryCollection.setQuery(queryName,queryObject or queryClassInstance)
+
+
+### Criteria: Pills
+#### queryCollection.getPill(pillName)
+#### queryCollection.getPills()
+#### queryCollection.setPills(pills)
+#### queryCollection.setPill(pillName,pillObject or pillClassInstance)
+
+
+### Criteria: Search String
+#### queryCollection.getCleanedSearchString()
+#### queryCollection.getSearchString()
+#### queryCollection.setSearchString(searchString)

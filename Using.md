@@ -205,3 +205,8 @@ Grater than
 
 #### $gte
 Grater than or equal
+
+
+## Pill API
+
+A pill takes in an object with the following structure: `prefixes: ['@','username:'], callback: (value) -> this.get('username') is value`

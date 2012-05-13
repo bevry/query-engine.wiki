@@ -142,3 +142,66 @@ Sets the filterFunction by the filterName for the current collection.  Returns c
 #### queryCollection.getCleanedSearchString()
 #### queryCollection.getSearchString()
 #### queryCollection.setSearchString(searchString)
+
+
+## Query API
+
+### Comparisons
+To find all the models, that have the attribute `name` set to `awesome`, we would have the following query: `firstname: 'Benjamin'. Using the QueryCollection's `findAll` method, it would like like this `queryCollection.findAll(firstname: 'Benjamin')` if you are using CoffeeScript, or `queryCollection.findAll({firstname: 'Benjamin'})` if you are using JavaScript.
+
+You can use this method of comparison, to ensure any attribute is equal to a certain value. You can also check if multiple attributes equal certain values, by having a query like so: `firstname: 'Benjamin', lastname: 'Lupton'` in CoffeeScript, or `{firstname: 'Benjamin', lastname: 'Lupton'}` in JavaScript.
+
+### Grouping Queries
+You can group multiple queries together by using the special `$and` and `$or` keys. For instance, to find anyone with the firstname equal to Benjamin, OR the username equal to balupton. Then we would do up a query like: `$or: {firstname: 'Benjamin', username: 'balupton'`. Generally we never have to use the and, as our queries are by default and type queries, however it is available to you if you need it.
+
+### Regular Expressions
+If we use a regular expression as a value in a query, then Query Engine will test the attribute's value against our selector's  value (the regular expression). For instance, to find everyone who's firstname starts with the letter B, we could use the query: `firstname: /^[Bb]/`
+
+### Advanced Operations on Queries
+We can also support advanced operations on queries by passing an object as the selector's value. Here is what is available to us in that department.
+
+#### $beginsWith (aka $startsWith)
+You can use $startsWith to find out if the atribute's value, starts with our selector's value. For instance, to get all the people who's firstname starts with the letter B, we would use the query: `firstname: $startsWith: ['B','b']`, or to just get names that start with a capital B, we can just use `firstname: $startsWith: 'B'`
+
+#### $endsWith (aka $finishesWith)
+You can use $startsWith to find out if the atribute's value, ends with our selector's value. For instance, to get all the people who's firstname ends with the letter N, we would use the query: `firstname: $endsWith: ['N','n']`, or to just get names that end with a lowercase N, we can just use `firstname: $endsWith: 'n'`
+
+#### $all
+The $all operator is similar to $in, but instead of matching any value in the specified array all values in the array must be matched.
+
+#### $in
+The $in operator is analogous to the SQL IN modifier, allowing you to specify an array of possible matches.
+The target field's value can also be an array; if so then the document matches if any of the elements of the array's value matches any of the $in field's values
+
+#### $has
+The $has operator checks if any of the selector values exist within our model's value
+
+#### $hasAll
+The $hasAll operator checks if all of the selector values exist within our model's value
+
+#### $nin
+The $nin operator is similar to $in except that it selects objects for which the specified field does not have any value in the specified array.
+
+#### $size
+The $size operator matches any array with the specified number of elements. The following example would match the object {a:["foo"]}, since that array has just one element.
+
+#### $type
+The $type operator matches values based on their BSON type.
+
+#### $exists
+Check for existence (or lack thereof) of a field
+
+#### $ne
+Use $ne for "not equals"
+
+#### $lt
+Less than
+
+#### $lte
+Less than or equal
+
+#### $gt
+Grater than
+
+#### $gte
+Grater than or equal

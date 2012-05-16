@@ -51,6 +51,15 @@ Returns: QueryCollection instance
 createLiveCollection is the same as createCollection, however will turn on the live collection abilities.
 Returns: QueryCollection instance
 
+### QueryEngine.createRegex(str)
+Returns a regular expression from the passed string.
+
+### QueryEngine.createSafeRegex(str)
+Returns a santised regular expression from the passed string.
+
+### QueryEngine.toArray(value)
+Converts value to an array if it isn't one already.
+
 
 ## QueryCollection API
 These are the methods which are exposed to you via our Query Collections.
@@ -152,7 +161,7 @@ To find all the models, that have the attribute `name` set to `awesome`, we woul
 You can use this method of comparison, to ensure any attribute is equal to a certain value. You can also check if multiple attributes equal certain values, by having a query like so: `firstname: 'Benjamin', lastname: 'Lupton'` in CoffeeScript, or `{firstname: 'Benjamin', lastname: 'Lupton'}` in JavaScript.
 
 ### Grouping Queries
-You can group multiple queries together by using the special `$and` and `$or` keys. For instance, to find anyone with the firstname equal to Benjamin, OR the username equal to balupton. Then we would do up a query like: `$or: {firstname: 'Benjamin', username: 'balupton'`. Generally we never have to use the and, as our queries are by default and type queries, however it is available to you if you need it.
+You can group multiple queries together by using the special `$and` and `$or` keys. For instance, to find anyone with the firstname equal to Benjamin, OR the username equal to balupton. Then we would do up a query like: `$or: {firstname: 'Benjamin', username: 'balupton'}`. Generally we never have to use the and, as our queries are by default and type queries, however it is available to you if you need it.
 
 ### Regular Expressions
 If we use a regular expression as a value in a query, then Query Engine will test the attribute's value against our selector's  value (the regular expression). For instance, to find everyone who's firstname starts with the letter B, we could use the query: `firstname: /^[Bb]/`
@@ -164,14 +173,13 @@ We can also support advanced operations on queries by passing an object as the s
 You can use $startsWith to find out if the atribute's value, starts with our selector's value. For instance, to get all the people who's firstname starts with the letter B, we would use the query: `firstname: $startsWith: ['B','b']`, or to just get names that start with a capital B, we can just use `firstname: $startsWith: 'B'`
 
 #### $endsWith (aka $finishesWith)
-You can use $startsWith to find out if the atribute's value, ends with our selector's value. For instance, to get all the people who's firstname ends with the letter N, we would use the query: `firstname: $endsWith: ['N','n']`, or to just get names that end with a lowercase N, we can just use `firstname: $endsWith: 'n'`
+You can use $endsWith to find out if the atribute's value, ends with our selector's value. For instance, to get all the people who's firstname ends with the letter N, we would use the query: `firstname: $endsWith: ['N','n']`, or to just get names that end with a lowercase N, we can just use `firstname: $endsWith: 'n'`
 
 #### $all
-The $all operator is similar to $in, but instead of matching any value in the specified array all values in the array must be matched.
+The $all operator is similar to $in, but instead of matching any value in the specified array all values in the array must be matched
 
 #### $in
-The $in operator is analogous to the SQL IN modifier, allowing you to specify an array of possible matches.
-The target field's value can also be an array; if so then the document matches if any of the elements of the array's value matches any of the $in field's values
+The $in operator is analogous to the SQL IN modifier, allowing you to specify an array of possible matches. The target field's value can also be an array; if so then the document matches if any of the elements of the array's value matches any of the $in field's values
 
 #### $has
 The $has operator checks if any of the selector values exist within our model's value
@@ -182,14 +190,14 @@ The $hasAll operator checks if all of the selector values exist within our model
 #### $nin
 The $nin operator is similar to $in except that it selects objects for which the specified field does not have any value in the specified array.
 
-#### $size
+#### $size (akan $length)
 The $size operator matches any array with the specified number of elements. The following example would match the object {a:["foo"]}, since that array has just one element.
 
 #### $type
-The $type operator matches values based on their BSON type.
+The $type operator matches values based on their BSON type, e.g. `typeof value`
 
 #### $exists
-Check for existence (or lack thereof) of a field
+Check for existence (or lack thereof) of a field. Use `someField: $exists: true` to check if `someField` exists, and `someField: $exists: false` to check if it doesn't.
 
 #### $ne
 Use $ne for "not equals"
@@ -210,3 +218,51 @@ Grater than or equal
 ## Pill API
 
 A pill takes in an object with the following structure: `prefixes: ['@','username:'], callback: (value) -> this.get('username') is value`
+
+
+## Tying it all together
+
+Here are a few examples that tie all of this together. [Be sure to check out the live interactive demo to see these examples in action.](http://bevry.github.com/query-engine/demo/)
+
+### Find all the models that have the tag "backbone"
+
+``` coffeescript
+result = queryEngine.createCollection(models)
+	.findAll(tags: $has: ['backbone'])
+```
+
+### Ensure the collection only ever includes models that have the tag "backbone"
+
+``` coffeescript
+result = queryEngine.createLiveCollection()
+	.setQuery(tags: $has: ['backbone'])
+	.add(models)
+```
+
+### Create a live child collection for a particular search string
+
+``` coffeescript
+parentCollection = queryEngine.createCollection(models)
+searchResultsCollection = parentCollection.createLiveChildCollection()
+	.setFilter('search', (model,searchString) ->
+		searchRegex = queryEngine.createSafeRegex(searchString)
+		pass = searchRegex.test(model.get('title')) or searchRegex.test(model.get('content'))
+		return pass
+	)
+	.setSearchString('my text search query')
+```
+
+### Create a live child collection for a particular search string including pills
+
+``` coffeescript
+parentCollection = queryEngine.createCollection(models)
+searchResultsCollection = parentCollection.createLiveChildCollection()
+	.setPill('user', {
+		prefixes: ['user:','username:','@']
+		callback: (model,value) ->
+			pillRegex = queryEngine.createSafeRegex(value)
+			pass = pillRegex.test(model.get('username'))
+			return pass
+	})
+	.setSearchString('user:balupton')  # also works with '@balupton'
+```

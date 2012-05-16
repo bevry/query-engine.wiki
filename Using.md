@@ -43,11 +43,11 @@ These are the methods which are exposed to you via `window.QueryEngine` for clie
 ### QueryEngine.QueryCollection
 QueryCollection is a [Backbone Collection](http://documentcloud.github.com/backbone/#Collection) with extra functionality to provide the goodness of QueryEngine. You can create a new QueryCollection instance via `queryEngineInstance = new QueryEngine.QueryCollection(models,options)`. And extend the QueryCollection by doing `class MyQueryCollection extends QueryEngine.QueryCollection` with CoffeeScript, or `var MyQueryCollection = QueryEngine.QueryCollection.extend({})` with JavaScript.
 
-### QueryEngine.createCollection([models],[options])
+### QueryEngine.createCollection([models], [options])
 Alternatively, we also provide a method to create our QueryCollections for us. You can use it via `queryEngineInstance = new QueryEngine.createCollection(models,options)`. The arguments for this function are the same as those specified on the [Backbone Collection Constructor](http://documentcloud.github.com/backbone/#Collection-constructor) documentation.
 Returns: QueryCollection instance
 
-### QueryEngine.createLiveCollection([models],[options])
+### QueryEngine.createLiveCollection([models], [options])
 createLiveCollection is the same as createCollection, however will turn on the live collection abilities.
 Returns: QueryCollection instance
 
@@ -94,63 +94,78 @@ Returns an array of the collection, sorted by the comparator. We support [MongoD
 
 
 ### Collection Hierarchy
-#### queryCollection.hasParentCollection()
+#### queryCollection.setParentCollection(parentCollection)
+Sets our collection to be a subset of a parent collection. Once set, querying will be performed on the parent collection's models, with the passed models kept in our collection and failed removed - without modifying the parent collection. If our collection is a live collection (e.g. `.live(true)`) then any events triggered on the parent collection will also be triggered on the child collection - because of this, it is important to note that if a model no longer passes a parent collection's criteria, then it will be removed from the child collection - as expected.
+
 #### queryCollection.getParentCollection()
-#### queryCollection.setParentCollection(parentCollection,eventIfSame)
+Returns our collection's parent collection if we have one.
+
+#### queryCollection.hasParentCollection()
+Returns a boolean indicating if our collection has a parent collection.
+
 #### queryCollection.createChildCollection()
+Create a child collection from this collection, and set us as the parent collection.
+
 #### queryCollection.createLiveChildCollection()
+Creates a live child collection from this collection, and dsets us as the parent collection.
 
 
 ### Models
 #### queryCollection.add(model)
 Extends the inherited [backbone collection add method](http://documentcloud.github.com/backbone/#Collection-add)  by checking that the model passes our selection criteria first. If it does, then the add is proceeded with, if not, then the add is cancelled. Returns chain.
+
 #### queryCollection.create(model)
 Extends the inherited [backbone collection create method](http://documentcloud.github.com/backbone/#Collection-create)  by checking that the model passes our criteria first. If it does, then the create is proceeded with, if not, then the create is cancelled. Returns chain.
+
 #### queryCollection.hasModel(model)
 Checks to see if the model exists within our collection. Returns boolean.
+
 #### queryCollection.test(model)
 Will test the model against our collections criteria. Returns boolean.
+
 #### queryCollection.testFilters(model)
 Will test the model against our collections filter criteria. Returns boolean.
+
 #### queryCollection.testQueries(model)
 Will test the model against our collections query criteria. Returns boolean.
+
 #### queryCollection.testPills(model)
 Will test the model against our collections pill criteria. Returns boolean.
 
 
 
 ### Criteria: Filters
+#### queryCollection.setFilter(filterName, filterFunction)
+Sets the filterFunction by the filterName for the current collection.  Returns chain.
+
+#### queryCollection.setFilters(filters)
+Sets the filters for the current collection. Filters are an object indexed by the filter names, and valued by the filter functions. Returns chain.
+
 #### queryCollection.getFilter(filterName)
 Returns the filter function for the specified filterName, otherwise returns undefined.
 
 #### queryCollection.getFilters()
 Returns an object containing all the filters, indexed by the filter names, and valued by the filter functions.
 
-#### queryCollection.setFilters(filters)
-Sets the filters for the current collection. Filters are an object indexed by the filter names, and valued by the filter functions. Returns chain.
-
-#### queryCollection.setFilter(filterName,filterFunction)
-Sets the filterFunction by the filterName for the current collection.  Returns chain.
-
 
 ### Criteria: Queries
+#### queryCollection.setQuery(queryName, queryObject or queryClassInstance)
+#### queryCollection.setQueries(queries)
 #### queryCollection.getQuery(queryName)
 #### queryCollection.getQueries()
-#### queryCollection.setQueries(queries)
-#### queryCollection.setQuery(queryName,queryObject or queryClassInstance)
 
 
 ### Criteria: Pills
+#### queryCollection.setPill(pillName, pillObject or pillClassInstance)
+#### queryCollection.setPills(pills)
 #### queryCollection.getPill(pillName)
 #### queryCollection.getPills()
-#### queryCollection.setPills(pills)
-#### queryCollection.setPill(pillName,pillObject or pillClassInstance)
 
 
 ### Criteria: Search String
+#### queryCollection.setSearchString(searchString)
 #### queryCollection.getCleanedSearchString()
 #### queryCollection.getSearchString()
-#### queryCollection.setSearchString(searchString)
 
 
 ## Query API

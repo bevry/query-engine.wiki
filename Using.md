@@ -60,6 +60,9 @@ Returns a santised regular expression from the passed string.
 ### QueryEngine.toArray(value)
 Converts value to an array if it isn't one already.
 
+### QueryEngine.generateComparator(comparator)
+Supports [MongoDB Sort Comparators](http://www.mongodb.org/display/DOCS/Advanced+Queries#AdvancedQueries-%7B%7Bsort%28%29%7D%7D) as well as standard functions that take in `a` and `b` as their arguments, returning either `-1`, `0`, or `1`. Returns the generated comparator function. Will throw an error if passed invalid input.
+
 
 ## QueryCollection API
 These are the methods which are exposed to you via our Query Collections.
@@ -89,8 +92,11 @@ Turns the current collection into a live collection (if enable is true) or into 
 
 
 ### Sorting
-#### queryCollection.sortArray(comparator)
-Returns an array of the collection, sorted by the comparator. We support [MongoDB Sort Comparators](http://www.mongodb.org/display/DOCS/Advanced+Queries#AdvancedQueries-%7B%7Bsort%28%29%7D%7D) such as `queryCollection.sortArray({date:-1})` to sort by the model's `date` attribute in descending order.
+#### queryCollection.sortArray([comparator])
+Sorts an array of the collection by the comparator. Comparator will be parsed through `queryEngine.generateComparator`. If no comparator was given, we will use the collection's [comparator](http://documentcloud.github.com/backbone/#Collection-comparator) if it exists, otherwise we'll throw an error. Returns the array.
+
+#### queryCollection.sortCollection([comparator])
+Sorts the collection by the comparator. Comparator will be parsed through `queryEngine.generateComparator`.  If no comparator was given, we will use the collection's [comparator](http://documentcloud.github.com/backbone/#Collection-comparator) if it exists, otherwise we'll throw an error. Returns chain.
 
 
 ### Collection Hierarchy

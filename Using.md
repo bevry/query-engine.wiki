@@ -92,11 +92,14 @@ Turns the current collection into a live collection (if enable is true) or into 
 
 
 ### Sorting
+#### queryCollection.setComparator(comparator)
+Applies the [comparator](http://documentcloud.github.com/backbone/#Collection-comparator) to the collection. Comparator will be parsed through `queryEngine.generateComparator`. Will re-sort on additions. If live, will also resort on changes. Returns chain.
+
 #### queryCollection.sortArray([comparator])
-Sorts an array of the collection by the comparator. Comparator will be parsed through `queryEngine.generateComparator`. If no comparator was given, we will use the collection's [comparator](http://documentcloud.github.com/backbone/#Collection-comparator) if it exists, otherwise we'll throw an error. Returns the array.
+Sorts an array of the collection by the [comparator](http://documentcloud.github.com/backbone/#Collection-comparator). Comparator will be parsed through `queryEngine.generateComparator`. If no comparator was given, we will use the collection's [comparator](http://documentcloud.github.com/backbone/#Collection-comparator) if it exists, otherwise we'll throw an error. Returns the array.
 
 #### queryCollection.sortCollection([comparator])
-Sorts the collection by the comparator. Comparator will be parsed through `queryEngine.generateComparator`.  If no comparator was given, we will use the collection's [comparator](http://documentcloud.github.com/backbone/#Collection-comparator) if it exists, otherwise we'll throw an error. Returns chain.
+Sorts the collection by the [comparator](http://documentcloud.github.com/backbone/#Collection-comparator). Comparator will be parsed through `queryEngine.generateComparator`.  If no comparator was given, we will use the collection's [comparator](http://documentcloud.github.com/backbone/#Collection-comparator) if it exists, otherwise we'll throw an error. Returns chain.
 
 
 ### Collection Hierarchy
@@ -211,7 +214,7 @@ The `$hasAll` operator checks if all of the selector values exist within our mod
 #### $nin
 The `$nin` operator is similar to $in except that it selects objects for which the specified field does not have any value in the specified array.
 
-#### $size (akan $length)
+#### $size (aka $length)
 The `$size` operator matches any array with the specified number of elements. The following example would match the object `{a:["foo"]}`, since that array has just one element.
 
 #### $type

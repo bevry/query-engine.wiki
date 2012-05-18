@@ -143,9 +143,17 @@ Will test the model against our collections pill criteria. Returns boolean.
 
 
 
+### Criteria: Queries
+#### queryCollection.setQuery(queryName, queryObject or queryClassInstance)
+Applies a query indentified by the queryName to the current collection.
+#### queryCollection.setQueries(queries)
+#### queryCollection.getQuery(queryName)
+#### queryCollection.getQueries()
+
+
 ### Criteria: Filters
 #### queryCollection.setFilter(filterName, filterFunction)
-Sets the filterFunction by the filterName for the current collection.  Returns chain.
+Applies a filter indentified by the filterName for the current collection. A filter is just a standard function which takes in two arguments `model` and `cleanedSearchString`. Returns chain.
 
 #### queryCollection.setFilters(filters)
 Sets the filters for the current collection. Filters are an object indexed by the filter names, and valued by the filter functions. Returns chain.
@@ -155,13 +163,6 @@ Returns the filter function for the specified filterName, otherwise returns unde
 
 #### queryCollection.getFilters()
 Returns an object containing all the filters, indexed by the filter names, and valued by the filter functions.
-
-
-### Criteria: Queries
-#### queryCollection.setQuery(queryName, queryObject or queryClassInstance)
-#### queryCollection.setQueries(queries)
-#### queryCollection.getQuery(queryName)
-#### queryCollection.getQueries()
 
 
 ### Criteria: Pills

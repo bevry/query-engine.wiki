@@ -81,11 +81,14 @@ The QueryCollection accepts two arguments; `models` and `options` which are both
 #### queryCollection.query()
 Re-run the query criteria on all our models. Useful for querying already added models on live collections, or for performing queries on non live collections. Returns chain.
 
-#### queryCollection.findAll(queryObject or queryClassInstance)
-Creates a non live child collection, performs the query on it, and returns it.
+#### queryCollection.findAll(queryObject or queryClassInstance, [comparator])
+Creates a non live child collection, performs the query on it, sets the optional comparator if we have it, and returns it.
 
-#### queryCollection.findOne(queryObject or queryClassInstance)
-Creates a non live child collection, performs the query on it, and returns the first result or null.
+#### queryCollection.findAllLive(queryObject or queryClassInstance, [comparator])
+Creates a live child collection, performs the query on it, sets the optional comparator if we have it, and returns it.
+
+#### queryCollection.findOne(queryObject or queryClassInstance, [comparator])
+Creates a non live child collection, performs the query on it, using the optional comparator if we have it, and returns the first result or null.
 
 #### queryCollection.live(enable)
 Turns the current collection into a live collection (if enable is true) or into a non live collection (if enable is false).

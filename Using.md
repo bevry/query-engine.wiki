@@ -1,4 +1,4 @@
-This wiki page will go into detail about the usage of the QueryEngine API.
+This wiki page will go into detail about the usage of the [QueryEngine](https://github.com/bevry/query-engine) API.
 
 ## Introduction
 QueryEngine is incredibly powerful, and pretty easy to use once you understand the key concepts behind it which we'll detail here. Firstly, there is the `QueryCollection` class which extends the Backbone Collection functionality with our special sauce. QueryCollections can be in one of two states, standard or live. QueryEngine also provides a few different ways of _querying_ our collections to discover the models that pass our selection _criteria_. QueryEngine supports the following types of selection criteria: Queries, Filters, Pills and SearchStrings all serving their own purpose.

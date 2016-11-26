@@ -6,7 +6,7 @@ QueryEngine is incredibly powerful, and pretty easy to use once you understand t
 ### Collection Types
 **Standard collections** behave very traditionally, in the sense that you have a collection that contains all your models, and you want to check every single one of them against a particular criteria, and return the models which passed the criteria. While being the most straightforward, it is also vastly inefficient, as every single time we query, we have to scan all the models all over again. It also has the problem that if one of our passed models changes, and no longer matches our criteria, we wouldn't care. These down-sides make it very hard to code real-time auto-updating dynamic applications.
 
-**Live collections** step in where standard collections fall short. Live collections listen to the [Collections Events](http://documentcloud.github.com/backbone/#Collection "Collection Events are provided by Backbone") to automatically check that the added, changed or removed model matches our criteria, if it does, then it will add or keep it, if it doesn't it will remove it. This is magical and highly efficient, as it means that our Live collections are always up to date with the correct models, and adding and removing models happens automatically in the most efficient way possible. Instead of querying our entire collection's models every time we want results, it only performs the queries for each model once, and then again when an event fires. 
+**Live collections** step in where standard collections fall short. Live collections listen to the [Collections Events](http://documentcloud.github.com/backbone/#Collection "Collection Events are provided by Backbone") to automatically check that the added, changed or removed model matches our criteria, if it does, then it will add or keep it, if it doesn't it will remove it. This is magical and highly efficient, as it means that our Live collections are always up to date with the correct models, and adding and removing models happens automatically in the most efficient way possible. Instead of querying our entire collection's models every time we want results, it only performs the queries for each model once, and then again when an event fires.
 
 ### Collection Hierarchy
 **Standard collections** do not having any collection hierarchy, and all models inside the standard collection are their own. If they are a live collection, then they only subscribe to their own events.
@@ -55,7 +55,7 @@ Returns: QueryCollection instance
 Returns a regular expression from the passed string.
 
 ### QueryEngine.createSafeRegex(str)
-Returns a santised regular expression from the passed string.
+Returns a sanitised regular expression from the passed string.
 
 ### QueryEngine.toArray(value)
 Converts value to an array if it isn't one already.
@@ -148,7 +148,7 @@ Will test the model against our collections pill criteria. Returns boolean.
 
 ### Criteria: Queries
 #### queryCollection.setQuery(queryName, queryObject or queryClassInstance)
-Applies a query indentified by the queryName to the current collection.
+Applies a query identified by the queryName to the current collection.
 #### queryCollection.setQueries(queries)
 #### queryCollection.getQuery(queryName)
 #### queryCollection.getQueries()
@@ -156,7 +156,7 @@ Applies a query indentified by the queryName to the current collection.
 
 ### Criteria: Filters
 #### queryCollection.setFilter(filterName, filterFunction)
-Applies a filter indentified by the filterName for the current collection. A filter is just a standard function which takes in two arguments `model` and `cleanedSearchString`. Returns chain.
+Applies a filter identified by the filterName for the current collection. A filter is just a standard function which takes in two arguments `model` and `cleanedSearchString`. Returns chain.
 
 #### queryCollection.setFilters(filters)
 Sets the filters for the current collection. Filters are an object indexed by the filter names, and valued by the filter functions. Returns chain.
@@ -198,10 +198,10 @@ If we use a regular expression as a value in a query, then Query Engine will tes
 We can also support advanced operations on queries by passing an object as the selector's value. Here is what is available to us in that department.
 
 #### $beginsWith (aka $startsWith)
-You can use $beginsWith to find out if the atribute's value, starts with our selector's value. For instance, to get all the people who's firstname starts with the letter B, we would use the query: `firstname: $startsWith: ['B','b']`, or to just get names that start with a capital B, we can just use `firstname: $startsWith: 'B'`
+You can use $beginsWith to find out if the attribute's value, starts with our selector's value. For instance, to get all the people who's firstname starts with the letter B, we would use the query: `firstname: $startsWith: ['B','b']`, or to just get names that start with a capital B, we can just use `firstname: $startsWith: 'B'`
 
 #### $endsWith (aka $finishesWith)
-You can use $endsWith to find out if the atribute's value, ends with our selector's value. For instance, to get all the people who's firstname ends with the letter N, we would use the query: `firstname: $endsWith: ['N','n']`, or to just get names that end with a lowercase N, we can just use `firstname: $endsWith: 'n'`
+You can use $endsWith to find out if the attribute's value, ends with our selector's value. For instance, to get all the people who's firstname ends with the letter N, we would use the query: `firstname: $endsWith: ['N','n']`, or to just get names that end with a lowercase N, we can just use `firstname: $endsWith: 'n'`
 
 #### $all
 The `$all` operator is similar to `$in`, but instead of matching any value in the specified array all values in the array must be matched
@@ -250,7 +250,7 @@ A pill takes in an object with the following structure: `prefixes: ['@','usernam
 
 ## Tying it all together
 
-Here are a few examples that tie all of this together. [Be sure to check out the live interactive demo to see these examples in action.](http://bevry.github.com/query-engine/demo/)
+Here are a few examples that tie all of this together. [Be sure to check out the live interactive demo to see these examples in action.](http://bevry.github.io/query-engine/)
 
 ### Find all the models that have the tag "backbone"
 
